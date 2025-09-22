@@ -14,7 +14,7 @@ html {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh; /* full page */
+  height: 100vh;
   background: #f9f9f9;
   gap: 15px;
 }
