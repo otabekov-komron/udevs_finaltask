@@ -1,0 +1,272 @@
+.dashboard {
+  padding: 20px;
+}
+
+/* --- Stories --- */
+.stories {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 70px;
+}
+.story img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #ff3b5c;
+  object-fit: cover;
+}
+.story span {
+  font-size: 12px;
+  margin-top: 5px;
+  text-align: center;
+}
+
+/* --- Filters --- */
+.filters {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+}
+.filters button {
+  margin: 5px;
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  background: #f9f9f9;
+  cursor: pointer;
+}
+.filters button.active {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+/* --- Blog Grid --- */
+.blogs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.blog-card {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.blog-card:hover {
+  transform: translateY(-4px);
+}
+.blog-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.blog-card h3 {
+  margin: 10px;
+  font-size: 16px;
+}
+.blog-card span {
+  margin: 0 10px 10px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* --- Pagination --- */
+.pagination {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  button {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+    border-radius: 5px;
+
+    &.active {
+      background: #007bff;
+      color: white;
+      border-color: #007bff;
+    }
+  }
+}
+.dashboard {
+  padding: 20px;
+}
+
+/* STORIES */
+.stories {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+.story {
+  position: relative;
+  display: inline-block;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.story img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid #f00;
+}
+
+.story.seen img {
+  border-color: gray;
+}
+
+.story-count {
+  position: absolute;
+  bottom: 0;
+  right: 30px;
+  background: #007bff;
+  color: #fff;
+  font-size: 12px;
+  border-radius: 50%;
+  padding: 2px 5px;
+}
+
+.story.seen img {
+  border-color: gray;
+}
+
+/* STORY MODAL */
+.story-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.story-modal img {
+  max-width: 80%;
+  max-height: 70%;
+}
+.story-modal .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 30px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+.story-modal .prev,
+.story-modal .next {
+  position: absolute;
+  top: 50%;
+  font-size: 40px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+.story-modal .prev { left: 20px; }
+.story-modal .next { right: 20px; }
+.story-modal .story-author {
+  color: white;
+  margin-top: 10px;
+}
+
+/* BLOGS GRID */
+.blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.blog-card {
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.blog-card img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+.blog-info {
+  padding: 10px;
+}
+.blog-info h3 {
+  font-size: 16px;
+  white-space: nowrap;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.blog-info .meta {
+  font-size: 12px;
+  color: gray;
+  margin-top: 5px;
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin: 20px 0;
+}
+.pagination button {
+  padding: 5px 10px;
+}
+.pagination .active {
+  font-weight: bold;
+  background: #333;
+  color: white;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-color: #eee;
+  }
+  50% {
+    background-color: #ddd;
+  }
+  100% {
+    background-color: #eee;
+  }
+}
+
+/* Stories Skeleton */
+.skeleton-story {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+/* Filters Skeleton */
+.skeleton-filter {
+  width: 80px;
+  height: 30px;
+  border-radius: 5px;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+/* Blog Card Skeleton */
+.skeleton-blog {
+  height: 300px;
+  border-radius: 8px;
+  animation: skeleton-loading 1.5s infinite;
+}

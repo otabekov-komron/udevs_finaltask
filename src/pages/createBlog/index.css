@@ -1,0 +1,114 @@
+.create-blog {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.create-blog h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.create-blog form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.create-blog input,
+.create-blog textarea,
+.create-blog select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.create-blog input:focus,
+.create-blog textarea:focus,
+.create-blog select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.create-blog textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.create-blog button {
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.create-blog button:hover {
+  background: #0056b3;
+}
+.create-blog {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 1rem;
+  gap: 10px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+}
+.tabs button:hover{
+    background: #33333351;
+}
+.tabs button.active {
+  background: #333;
+  color: white;
+}
+
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.image-preview {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-preview img {
+  max-width: 300px;
+  max-height: 200px;
+  border-radius: 10px;
+  border: 1px solid #0077ff;
+  object-fit: cover;
+}
+
+.image-preview button {
+  padding: 5px 10px;
+  border: none;
+  background: #ff4444;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}

@@ -1,0 +1,142 @@
+.profile-page {
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  margin: 20px 0 50px 0;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 20px;
+}
+
+.profile-info h2 {
+  margin: 0;
+}
+
+.profile-info p {
+  margin: 5px 0 0;
+  color: gray;
+}
+
+.profile-blogs h3 {
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 49px;
+  letter-spacing: 0%;
+}
+
+.profile-blogs-items {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.profile-blogs-item {
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  gap: 20px;
+}
+
+.profile-blogs-item img {
+  width: 500px;
+  height: 288px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #0077ff;
+}
+
+.profile-blogs-item-info {
+  display: flex;
+  flex-direction: column;
+  a{
+    padding: 8px 15px;
+    width: 100px;
+    text-align: center;
+    border: 1px solid #0077ff;
+    border-radius: 4px;
+    color: #ffffff;
+    background-color: #0077ff;
+    text-decoration: none;
+  }
+}
+
+.profile-blogs-item-info h4 {
+  margin: 0 0 5px;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+
+.profile-blogs-item-meta {
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+color: #AEBEC9;
+letter-spacing: 0%;
+
+}
+.profile-blogs-item-desc{
+font-weight: 400;
+font-size: 18px;
+line-height: 32px;
+letter-spacing: 0%;
+color: #555555;
+}
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e2e2e2 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading3 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeleton-loading3 {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-header {
+  width: 100%;
+  height: 150px;
+  margin-bottom: 20px;
+}
+
+.skeleton-blog {
+  width: 100%;
+  height: 200px;
+  margin-bottom: 20px;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  margin: 50px auto;
+  color: #555;
+}
+
+.empty-state img {
+  width: 120px;
+  margin-bottom: 20px;
+}
+
+.empty-state h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+

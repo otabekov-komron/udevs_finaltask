@@ -1,0 +1,64 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.244);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.modal {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 350px;
+  padding: 30px;
+}
+.blurred-dashboard {
+  filter: blur(5px);
+  pointer-events: none;
+}
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  h2 {
+    font-size: 30px;
+  }
+  input {
+    width: 94%;
+    margin-bottom: 20px;
+    padding: 15px 10px;
+    border-radius: 5px;
+    background-color: rgb(231, 231, 231);
+    outline: none;
+    border: none;
+  }
+  button {
+    width: 100%;
+    outline: none;
+    border: none;
+    padding: 15px 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    background: #1b5bf7;
+  }
+}
+
+.avatar-grid {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.avatar.selected {
+  border-color: blue;
+}
