@@ -12,11 +12,14 @@ nav {
   width: 100%;
   padding: 20px 20px;
   max-width: 1440px;
-  .navbar-logo img {
+  
+}
+
+.navbar-logo img {
     height: 40px;
   }
   .navbar-right {
-    display: flex;
+    display: flex !important;
     align-items: center;
     gap: 40px;
     a {
@@ -89,4 +92,3 @@ nav {
       color: #fff;
     }
   }
-}
