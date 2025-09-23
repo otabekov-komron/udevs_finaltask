@@ -3,7 +3,7 @@ import { getDocs, collection, query, orderBy } from "firebase/firestore";
 import { db } from "../../firebase";
 import { Link } from "react-router-dom";
 import "./index.css";
-
+import { ChevronLeft, ChevronRight, SidebarCloseIcon, X } from 'lucide-react';
 const Dashboard = () => {
   const [types, setTypes] = useState([]);
   const [selectedTypes, setSelectedTypes] = useState([]);
@@ -134,6 +134,21 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard">
+      <div className="filters">
+        {loadingTypes
+          ? Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="skeleton-filter" />
+            ))
+          : types.map((type) => (
+              <button
+                key={type.id}
+                className={selectedTypes.includes(type.name) ? "active" : ""}
+                onClick={() => toggleFilter(type.name)}
+              >
+                {type.name}
+              </button>
+            ))}
+      </div>
       <h1>История последних новостей</h1>
       <div className="stories">
         {loadingStories
@@ -153,28 +168,14 @@ const Dashboard = () => {
               </div>
             ))}
       </div>
-      <h1>Блоги последними новостями</h1>
-      <div className="filters">
-        {loadingTypes
-          ? Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="skeleton-filter" />
-            ))
-          : types.map((type) => (
-              <button
-                key={type.id}
-                className={selectedTypes.includes(type.name) ? "active" : ""}
-                onClick={() => toggleFilter(type.name)}
-              >
-                {type.name}
-              </button>
-            ))}
-      </div>
+      {/* <h1>Блоги последними новостями</h1> */}
+      
       <div className="blogs-grid">
         {loadingBlogs
           ? Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="blog-card skeleton-blog" />
             ))
-          : blogs.map((blog) => (
+          : blogs.length > 0 ? blogs.map((blog) => (
               <Link
                 to={`/blog/detail/${blog.id}`}
                 key={blog.id}
@@ -188,18 +189,19 @@ const Dashboard = () => {
                   <h3 title={blog.title}>{blog.title}</h3>
                 </div>
               </Link>
-            ))}
+            )) : (<p className="empty">Нет блогов.</p>)}
       </div>
       {!loadingBlogs && (
         <div className="pagination">
           <button onClick={() => fetchBlogs(page - 1)} disabled={page === 1}>
-            ‹ Предыдущий
+           <ChevronLeft/>
           </button>
           {Array.from({ length: totalPages }, (_, i) => (
             <button
               key={i + 1}
+              cla
               onClick={() => fetchBlogs(i + 1)}
-              className={page === i + 1 ? "active" : ""}
+              className={page === i + 1 ? "active page-num" : "page-num"}
             >
               {i + 1}
             </button>
@@ -208,37 +210,31 @@ const Dashboard = () => {
             onClick={() => fetchBlogs(page + 1)}
             disabled={page === totalPages}
           >
-            Следующий ›
-          </button>
+            <ChevronRight />          </button>
         </div>
       )}
       {activeAuthorIndex !== null && (
         <div className="story-modal">
-          {" "}
           <button className="close" onClick={closeStory}>
-            {" "}
-            ×{" "}
-          </button>{" "}
+            <X />
+          </button>
           <button className="prev" onClick={prevStory}>
-            {" "}
-            ‹{" "}
-          </button>{" "}
+            <ChevronLeft/>
+          </button>
           <img
             src={
               groupedStories[activeAuthorIndex].stories[activeStoryIndex].image
             }
             alt={groupedStories[activeAuthorIndex].authorName}
-          />{" "}
+          />
           <button className="next" onClick={nextStory}>
-            {" "}
-            ›{" "}
-          </button>{" "}
+            <ChevronRight/>
+          </button>
           <p className="story-author">
-            {" "}
             {groupedStories[activeAuthorIndex].authorName} · История{" "}
             {activeStoryIndex + 1} /{" "}
             {groupedStories[activeAuthorIndex].stories.length}{" "}
-          </p>{" "}
+          </p>
         </div>
       )}
     </div>

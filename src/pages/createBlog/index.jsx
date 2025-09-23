@@ -9,16 +9,19 @@ import {
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import "./index.css";
 import { toast } from "react-toastify";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 
 const CreateBlog = () => {
-  const [activeTab, setActiveTab] = useState("blog"); 
+  const [activeTab, setActiveTab] = useState("blog");
   const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
+  const [content, setContent] = useState(""); // ReactQuill stores HTML
   const [type, setType] = useState("");
   const [types, setTypes] = useState([]);
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(false);
+
   useEffect(() => {
     const fetchTypes = async () => {
       const snapshot = await getDocs(collection(db, "blogTypes"));
@@ -42,8 +45,13 @@ const CreateBlog = () => {
     await uploadBytes(storageRef, file);
     return await getDownloadURL(storageRef);
   };
+
   const handleSubmitBlog = async (e) => {
     e.preventDefault();
+    if (!content || content.trim() === "") {
+      toast.warning("Напишите что-нибудь в блог :)");
+      return;
+    }
     setLoading(true);
 
     try {
@@ -54,7 +62,7 @@ const CreateBlog = () => {
 
       await addDoc(collection(db, "blogs"), {
         title,
-        content,
+        content, // ✅ store HTML content from ReactQuill
         type,
         image: imageUrl,
         authorId: auth.currentUser?.uid,
@@ -114,13 +122,13 @@ const CreateBlog = () => {
           className={activeTab === "blog" ? "active" : ""}
           onClick={() => setActiveTab("blog")}
         >
-       Создать блог
+          Создать блог
         </button>
         <button
           className={activeTab === "story" ? "active" : ""}
           onClick={() => setActiveTab("story")}
         >
-        Создать историю
+          Создать историю
         </button>
       </div>
 
@@ -134,11 +142,13 @@ const CreateBlog = () => {
             required
           />
 
-          <textarea
-            placeholder="Напишите свой контент здесь..."
+          {/* ✅ ReactQuill instead of textarea */}
+          <ReactQuill
+            theme="snow"
             value={content}
-            onChange={(e) => setContent(e.target.value)}
-            required
+            onChange={setContent}
+            placeholder="Напишите свой контент здесь..."
+            style={{ height: "200px", marginBottom: "20px" }}
           />
 
           <select
@@ -159,7 +169,13 @@ const CreateBlog = () => {
           {preview && (
             <div className="image-preview">
               <img src={preview} alt="Preview" />
-              <button type="button" onClick={() => { setImage(null); setPreview(null); }}>
+              <button
+                type="button"
+                onClick={() => {
+                  setImage(null);
+                  setPreview(null);
+                }}
+              >
                 Удалять
               </button>
             </div>
@@ -178,7 +194,13 @@ const CreateBlog = () => {
           {preview && (
             <div className="image-preview">
               <img src={preview} alt="Preview" />
-              <button type="button" onClick={() => { setImage(null); setPreview(null); }}>
+              <button
+                type="button"
+                onClick={() => {
+                  setImage(null);
+                  setPreview(null);
+                }}
+              >
                 Удалять
               </button>
             </div>

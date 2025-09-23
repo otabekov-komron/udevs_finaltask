@@ -90,6 +90,7 @@ export default function AuthModal({ onClose }) {
             <h2>Логин Udevs News</h2>
             <input
               placeholder="Email"
+              type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />

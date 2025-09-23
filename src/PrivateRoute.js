@@ -7,7 +7,7 @@ export default function PrivateRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="loader-container">
+      <div className="loader-container ">
         <div className="spinner"></div>
         <p className="loading-text">Checking authentication...</p>
       </div>

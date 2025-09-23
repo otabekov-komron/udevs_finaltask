@@ -1,11 +1,17 @@
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafc;
+  width: 100%;
+}
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
-  background: #fff;
-  border-bottom: 1px solid #eee;
-
+  width: 100%;
+  padding: 20px 20px;
+  max-width: 1440px;
   .navbar-logo img {
     height: 40px;
   }
@@ -13,14 +19,14 @@
     display: flex;
     align-items: center;
     gap: 40px;
-    a{
+    a {
       text-align: left;
-        text-decoration: none;
-        color: black;
-        border: none;
-        background: none;
-        cursor: pointer;
-        font-size: 17px;
+      text-decoration: none;
+      color: black;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 17px;
     }
   }
   .navbar-user {
@@ -31,6 +37,7 @@
       height: 40px;
       border-radius: 50%;
       cursor: pointer;
+      border: 1px solid #1b5bf7;
     }
 
     .dropdown {
@@ -65,15 +72,20 @@
   }
 
   .login-btn {
-    padding: 8px 15px;
-    border: 1px solid #0077ff;
-    border-radius: 4px;
+    font-family: "Inter";
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
     color: #ffffff;
-    background-color: #0077ff;
+    background-color: #1b5bf7;
     text-decoration: none;
 
     &:hover {
-      background: #0077ff;
+      background: #1b5bf7;
       color: #fff;
     }
   }

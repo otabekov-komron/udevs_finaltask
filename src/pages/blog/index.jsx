@@ -63,11 +63,14 @@ const BlogDetailPage = () => {
 
       <div className="blog-content">
         <img src={blog.image} alt={blog.title} />
+        <i>Фото: {blog.authorName}</i>
         <p className="meta">
-          {blog.createdAt?.toDate().toLocaleDateString()} | 👁 {blog.views || 0}
+          <span>{blog.createdAt?.toDate().toLocaleDateString()}</span> 
+          <span>|</span> 
+          <span>👁 {blog.views || 0}</span>
         </p>
         <h1>{blog.title}</h1>
-        <p className="desc">{blog.content}</p>
+        <p dangerouslySetInnerHTML={{ __html: blog.content }}  className="desc"></p>
       </div>
     </div>
   );

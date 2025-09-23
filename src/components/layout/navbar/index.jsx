@@ -22,7 +22,8 @@ const Navbar = () => {
   };
 
   return (
-    <div className="navbar">
+    <nav>
+      <div className="navbar">
       <Link to="/" className="navbar-logo">
         <img src={Logo} alt="Logo" />
       </Link>
@@ -62,6 +63,7 @@ const Navbar = () => {
 
       {showAuth && !user && <AuthModal onClose={() => setShowAuth(false)} />}
     </div>
+    </nav>
   );
 };
 
